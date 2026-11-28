@@ -6,7 +6,7 @@ Originally written in 2023; refactored in 2026 for security, correctness and mai
 
 ## Stack
 
-Node.js 20+, Express 4, MongoDB (Mongoose 8), JWT access + rotating refresh token, Joi, Helmet, express-rate-limit.
+Node.js 20.19+, Express 5, MongoDB (Mongoose 9), JWT access + rotating refresh token, Joi, Helmet, express-rate-limit.
 
 ## API
 
@@ -22,7 +22,7 @@ Node.js 20+, Express 4, MongoDB (Mongoose 8), JWT access + rotating refresh toke
 | POST | `/api/kelas/addKelas`, `/api/props/addPaket`, `/addTesti`, `/addKonselor` | admin | Manage landing-page content |
 | GET | `/healthz` | – | Liveness probe |
 
-Admins are regular users with `role: "admin"` set directly in the database.
+Admins are regular users with `role: "admin"`. Create one with `npm run create-admin -- --email <email> [--name <name>] [--address <address>]` (prompts for the password, or reads `ADMIN_PASSWORD`; an existing user is just promoted).
 
 ## What changed in the refactor
 
@@ -48,14 +48,20 @@ Admins are regular users with `role: "admin"` set directly in the database.
 
 ## Running locally
 
+Prerequisites: Node.js 20.19+ and a MongoDB instance.
+
 ```bash
-cp .env.example .env
+cp .env.example .env       # MONGODB_URI, ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET (min. 32 chars each),
+                           # ACCESS_TOKEN_TTL, REFRESH_TOKEN_TTL, CORS_ORIGIN, TRUST_PROXY, PORT
 npm install
-npm run dev
+npm run dev                # node --watch server.js (default port 8000)
+npm start                  # plain node server.js
+npm run create-admin -- --email admin@example.com   # create/promote an admin
 ```
 
 ```bash
 npm run lint
+npm test                   # integration tests are skipped unless TEST_MONGODB_URI is set
 docker run -d --rm -p 27017:27017 --name mongo mongo:7
 TEST_MONGODB_URI=mongodb://127.0.0.1:27017/rh_test npm test
 ```
