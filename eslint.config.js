@@ -11,8 +11,8 @@ module.exports = [
       globals: globals.node,
     },
     rules: {
-      'no-unused-vars': ['error', { argsIgnorePattern: '^_', caughtErrors: 'none' }],
-      'no-console': 'warn',
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_', caughtErrors: 'none', ignoreRestSiblings: true }],
+      'no-console': ['warn', { allow: ['error'] }],
       eqeqeq: ['error', 'always'],
       'prefer-const': 'error',
       'no-var': 'error',
